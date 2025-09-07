@@ -1,25 +1,27 @@
 package source;
-import java.util.Random;
+import java.util.*;
 import java.lang.Math;
 import java.math.BigInteger;
 
 
 public class Main {
 	
-	private static int RSAmod;
+	private static int RSAmod;//product of primes
 	private int prime1;
 	private int prime2;
 	private int EPF;// Euler phi function 
 	private static int coprimeE;//encryption key
 	private static int d;//decryption key is a double for some reason
-	
+	private static int userEntry;
 
 	
 	public   void KeyGen() {
 		PrimeNumberGenerator PriGenerator = new PrimeNumberGenerator();
 		KeyGenerator KeyGen = new KeyGenerator();
-		prime1 = PriGenerator.CreatePri(25);
-		prime2 = PriGenerator.CreatePri(25);
+		prime1 = PriGenerator.CreatePri(500);
+		do {
+			prime2 = PriGenerator.CreatePri(500);
+		}while (prime2 == prime1);
 		RSAmod = prime1 * prime2;
 		EPF =  (prime1-1)*(prime2-1);	
 		coprimeE = KeyGen.generateE(EPF, RSAmod);//PriGenerator.CreatePri(EPF);
@@ -65,8 +67,13 @@ public class Main {
 
 	}
 	
-	//Add garbage collection
-	
+	public static void getInput() {
+	    Scanner SC = new Scanner(System.in);  
+		userEntry = SC.nextInt();  // Read user input
+	    System.out.println("Entered value is: " + userEntry);
+	    
+	}
+		
 	public static void main(String[] args) {
 		Main main = new Main();
 		main.checkKeyGen();
@@ -74,15 +81,31 @@ public class Main {
 		main.PrintString();
 		BigInteger encrypted;
 		EncryptDecrypt Call = new EncryptDecrypt();
-		System.out.println("Encrypted val: ");
-		encrypted = Call.Encrypt(coprimeE, RSAmod, 5);
-		System.out.println(encrypted);
-        System.out.println("Decrypted: ");
-        System.out.println(Call.Decrypt(d, RSAmod, encrypted));
-
-       //System.out.println(modInverse(A, M));
-       // System.out.println(inverseMod(A, M));
 		
+		
+	    Scanner SC = new Scanner(System.in);  
+	    do {
+
+			System.out.println("Enter value: ");
+	    	getInput();
+
+	    	if (userEntry == 0) {
+	    		System.out.println("***********************");
+				System.out.println("Goodbye");
+				System.out.println("***********************");
+
+	    	}
+	    	else {
+				System.out.println("Encrypted val: ");
+				encrypted = Call.Encrypt(coprimeE, RSAmod, userEntry);
+				System.out.println(encrypted);
+		        System.out.println("Decrypted: ");
+		        System.out.println(Call.Decrypt(d, RSAmod, encrypted));
+		    	
+	    	}
+	    } while (userEntry != 0) ;
+
+
 	}
 
 }

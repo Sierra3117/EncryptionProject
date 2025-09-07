@@ -6,12 +6,12 @@ public class PrimeNumberGenerator {
 	//private int primeRange;
 	/*limit prime range to 50, 
 	change later or something idk
-	I mean, that is only 15 possible primes*/
+	I mean, that is only n possible primes*/
 	
-    boolean isPrime(int n)
+    boolean isPrime(long n)
     {
-        // Corner case
-        if (n <= 1)
+        // boundary check
+    	if (n <= 1)
             return false;
 
         // Check from 2 to sqrt(n)
