@@ -46,6 +46,7 @@ public class Main {
 		}
 	}
 
+
 	public void PrintString() {
 		System.out.println("***********************");
 		System.out.println("Generated values");
@@ -93,6 +94,7 @@ public class Main {
 	    		System.out.println("***********************");
 				System.out.println("Goodbye");
 				System.out.println("***********************");
+
 
 	    	}
 	    	else {
