@@ -15,4 +15,19 @@
 
 		return 1;
 	}
+	Encrypted val: 17041
+Decrypted: 35
+Encrypted val: 51201
+Decrypted: 2
+Encrypted val: 13263
+Decrypted: 18
+Encrypted val: 1
+Decrypted: 1
+Encrypted val: 34706
+Decrypted: 8
+Encrypted val: 53918
+Decrypted: 9
+Encrypted val: 17397
+Decrypted: 13
+Enter value: 
 	

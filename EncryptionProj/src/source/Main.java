@@ -1,15 +1,18 @@
 package source;
 import java.util.*;
+import java.util.List;
 import java.lang.Math;
 import java.math.BigInteger;
-
+import java.awt.*;
+import java.awt.event.*;
 
 public class Main {
-	
+	static boolean live = true;
 	private static int RSAmod;//product of primes
 	private int prime1;
 	private int prime2;
 	private int EPF;// Euler phi function 
+	private static String UserString;
 	private static int coprimeE;//encryption key
 	private static int d;//decryption key is a double for some reason
 	private static int userEntry;
@@ -68,13 +71,31 @@ public class Main {
 
 	}
 	
-	public static void getInput() {
+	public static void getInputInt() {
 	    Scanner SC = new Scanner(System.in);  
 		userEntry = SC.nextInt();  // Read user input
 	    System.out.println("Entered value is: " + userEntry);
 	    
 	}
-		
+	
+	public static List<Integer> getInputStr() {
+	    Scanner SC = new Scanner(System.in);  
+	    UserString = SC.nextLine(); // Read user input
+	    if (UserString == "0") {
+	    	live = false;
+    		System.out.println("***********************");
+			System.out.println("Goodbye");
+			System.out.println("***********************");
+	    }
+		StringConverter Converter = new StringConverter();
+	    System.out.println("Entered value is: " + UserString);
+	    return Converter.convertString(UserString);
+	    
+	}		
+	
+
+
+	
 	public static void main(String[] args) {
 		Main main = new Main();
 		main.checkKeyGen();
@@ -83,31 +104,30 @@ public class Main {
 		BigInteger encrypted;
 		EncryptDecrypt Call = new EncryptDecrypt();
 		
-		
 	    Scanner SC = new Scanner(System.in);  
 	    do {
 
 			System.out.println("Enter value: ");
-	    	getInput();
+			List<Integer> WordIntForm = getInputStr();
+			LinkedList<Integer> WordIntFormEncrypted = new LinkedList<Integer>();
+			System.out.println("Word in Integer form: " + WordIntForm);
+			
+			for (int i = 0; i < WordIntForm.size(); i++) {
+				encrypted = Call.Encrypt(coprimeE, RSAmod, WordIntForm.get(i));
+				WordIntFormEncrypted.add(encrypted.intValue());
 
-	    	if (userEntry == 0) {
-	    		System.out.println("***********************");
-				System.out.println("Goodbye");
-				System.out.println("***********************");
+			}
+			
+			for (int i = 0; i < WordIntFormEncrypted.size(); i++) {
+				System.out.println(WordIntFormEncrypted.get(i));
+				System.out.println("Decrypted: " + Call.Decrypt(d, RSAmod, BigInteger.valueOf(WordIntFormEncrypted.get(i))));
+			}
+			
+			System.out.println("Word in Encrypted form: " + WordIntFormEncrypted);			
 
-
-	    	}
-	    	else {
-				System.out.println("Encrypted val: ");
-				encrypted = Call.Encrypt(coprimeE, RSAmod, userEntry);
-				System.out.println(encrypted);
-		        System.out.println("Decrypted: ");
-		        System.out.println(Call.Decrypt(d, RSAmod, encrypted));
-		    	
-	    	}
-	    } while (userEntry != 0) ;
+	    	
+	    } while (live == true) ;
 
 
 	}
-
 }
