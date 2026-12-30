@@ -41,7 +41,7 @@ public class StringConverter {
     
 /*    
     public static void main(String[] args) {
-        String input = "Ibrahimm13/";
+        String input = "LoremIps13/";
         List<Integer> result = convertString(input);
         System.out.println("Input: " + input);
         System.out.println("Converted numbers (a=1, z=26): " + result);
